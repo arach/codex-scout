@@ -69,3 +69,13 @@ Do not bury durable progress in a second ad hoc message when a work handle exist
 - Use `messages_send` for "tell", "notify", "let them know", or status updates.
 - Use `ask` for "ask", "review", "investigate", "check", "build", "compare", or anything that clearly expects owned work or a reply.
 - Use `work_update` when the current work item changes state.
+
+## Show & Work Viewer
+
+Use `show` (MCP `show` or CLI `scout show <path...>`) when you have visual or structural work for the operator to inspect:
+
+- **Architecture diagrams (`*.arc.json`)**: set `nodeData.<id>.source.path` (or `source.files`) to repo-relative files or directories. Scout renders live `N Δ` changed-file badges and click-to-slice code diffs automatically.
+- **Before / After wipe**: save paired captures as `<stem>-before.png` / `<stem>-after.png` (or `before.png` / `after.png`, `<stem>-1.png` / `<stem>-2.png`, or edit a tracked image).
+- **Canvas artifacts**: save interactive `*.html` studies, screenshots, recordings, PDFs, or Markdown files in the worktree.
+- **Curation & narrative notes**: write untracked `.openscout/view.json` (`focus`, `tools`, `pin`, `hide`, `titles`, `pairs`, `spots`, `slices`), append Show-specific narrative notes via `POST http://127.0.0.1:43120/api/view/note` (never TSV ledgers), or fetch the full live guide at `GET http://127.0.0.1:43120/show/agent.md`.
+- Never show secrets, `.env` files, private keys, tokens, or raw harness transcripts.
